@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campus Events — Upcoming</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #061226;
+      --accent-1: #5b6bff;
+      --accent-2: #9b59ff;
+      --glass-border: rgba(255,255,255,0.10);
+      --muted: rgba(220,230,255,0.88);
+      --card-radius: 12px;
+      --card-shadow: 0 20px 50px rgba(2,6,23,0.6);
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      padding:32px 18px;
+      -webkit-font-smoothing:antialiased;
+      color:var(--muted);
+      background:
+        radial-gradient(800px 400px at 10% 12%, rgba(91,107,255,0.08), transparent 8%),
+        radial-gradient(700px 350px at 90% 86%, rgba(155,89,255,0.06), transparent 10%),
+        linear-gradient(180deg,var(--bg-1), #0b2545 100%);
+    }
+
+    .wrap{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:0 10px 30px rgba(59,91,253,0.12)}
+    .title h1{margin:0;font-size:20px}
+    .title p{margin:4px 0 0;color:rgba(220,230,255,0.78);font-size:13px}
+
+    .controls{
+      display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border:1px solid var(--glass-border);box-shadow:0 8px 24px rgba(2,6,23,0.45);backdrop-filter: blur(8px);
+      margin-bottom:16px;
+    }
+    .search{flex:1;min-width:220px}
+    .search input{width:100%;padding:10px 12px;border-radius:10px;border:none;background:transparent;color:inherit;outline:none}
+    .select, .tiny{padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);cursor:pointer;font-size:13px}
+    .btn-primary{padding:9px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;cursor:pointer;box-shadow:0 8px 24px rgba(6,182,212,0.08)}
+
+    .controls-right{display:flex;gap:8px;align-items:center;margin-left:auto}
+
+    .view-toggle{display:flex;gap:8px}
+    .view-btn{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);cursor:pointer}
+    .view-btn.active{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white}
+
+    /* grid/list */
+    .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .card{
+      border-radius:var(--card-radius);padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.06);box-shadow:var(--card-shadow);transition:transform .18s ease;overflow:hidden;color:var(--muted);
+    }
+    .card:hover{transform:translateY(-6px)}
+    .card h3{margin:0 0 6px;color:white;font-size:16px}
+    .muted{color:rgba(220,230,255,0.78);font-size:13px;margin-bottom:8px}
+    .desc{font-size:13px;color:rgba(220,230,255,0.88);margin-bottom:10px}
+
+    .meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    .actions{display:flex;gap:8px}
+    .actions button, .actions a{padding:8px 10px;border-radius:8px;border:none;cursor:pointer;background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06)}
+    .actions .primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;border:none}
+
+    /* simple week calendar */
+    .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+    .day-col{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;padding:8px;min-height:140px;border:1px solid rgba(255,255,255,0.04)}
+    .day-col h4{margin:0 0 8px;color:white;font-size:14px}
+    .event-chip{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;padding:6px 8px;border-radius:8px;font-size:12px;margin-bottom:6px;display:block;text-decoration:none}
+
+    footer{margin-top:18px;color:rgba(220,230,255,0.72);font-size:13px;text-align:center}
+
+    .modal-backdrop{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.75));display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{max-width:760px;background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.12)}
+    .close{position:absolute;right:18px;top:18px;border:none;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+
+    .form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .input, textarea, select{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;width:100%;}
+
+    @media (max-width:860px){
+      .calendar{grid-template-columns:repeat(2,1fr)}
+      .list{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+    }
+    @media (max-width:420px){
+      .calendar{grid-template-columns:repeat(1,1fr)}
+      header{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">EV</div>
+        <div class="title">
+          <h1>Campus Events</h1>
+          <p>Upcoming on-campus and online events — workshops, fairs, talks & socials.</p>
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <button id="exportBtn" class="tiny">Export CSV</button>
+        <button id="printBtn" class="tiny">Print</button>
+      </div>
+    </header>
+
+    <div class="controls" role="region" aria-label="Event controls">
+      <div class="view-toggle" role="tablist" aria-label="View">
+        <button class="view-btn active" data-view="list">List</button>
+        <button class="view-btn" data-view="calendar">Calendar</button>
+      </div>
+
+      <div class="search">
+        <input id="search" placeholder="Search by event, organizer, subject, or location" aria-label="Search events">
+      </div>
+
+      <select id="filterCategory" class="select tiny" aria-label="Filter category">
+        <option value="">All categories</option>
+        <option>Workshop</option>
+        <option>Seminar</option>
+        <option>Social</option>
+        <option>Fair</option>
+      </select>
+
+      <select id="filterDay" class="select tiny" aria-label="Filter day">
+        <option value="">Any day</option>
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+      </select>
+
+      <select id="sortBy" class="select tiny" aria-label="Sort by">
+        <option value="date">Sort: Date (soonest)</option>
+        <option value="popularity">Sort: Popularity (most RSVPs)</option>
+      </select>
+    </div>
+
+    <main>
+      <section id="list" class="list" aria-live="polite"></section>
+      <section id="calendar" style="display:none;margin-top:12px">
+        <div id="calendarGrid" class="calendar"></div>
+      </section>
+    </main>
+
+    <footer>Events are shown with organizer contact and RSVP option.</footer>
+  </div>
+
+  <!-- Event Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button id="closeModal" class="close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+  // ---------- sample events ----------
+  const events = [
+    { id:'ev1', title:'Startup Fair', organizer:'Entrepreneurship Club', category:'Fair', date:'2025-12-03', day:'Wednesday', time:'10:00 AM', location:'Main Quad', description:'Meet startups, internships, and live demos.', rsvps:42, contact:'ecell@example.edu' },
+    { id:'ev2', title:'AI Ethics Seminar', organizer:'CS Dept', category:'Seminar', date:'2025-12-05', day:'Friday', time:'3:00 PM', location:'Auditorium A / Zoom', description:'Panel on ethics in AI research.', rsvps:78, contact:'cs-dept@example.edu' },
+    { id:'ev3', title:'Calculus Help Session', organizer:'Math Society', category:'Workshop', date:'2025-12-04', day:'Thursday', time:'6:00 PM', location:'Room 204', description:'Peer-led homework help for Calculus I.', rsvps:18, contact:'maths@example.edu' },
+    { id:'ev4', title:'Winter Social', organizer:'Student Council', category:'Social', date:'2025-12-07', day:'Sunday', time:'7:00 PM', location:'Recreation Center', description:'Music, snacks and games to celebrate the end of term.', rsvps:120, contact:'scouncil@example.edu' },
+    { id:'ev5', title:'Research Poster Night', organizer:'Graduate Office', category:'Fair', date:'2025-12-02', day:'Tuesday', time:'5:00 PM', location:'Hall B', description:'Posters from graduate students across departments.', rsvps:30, contact:'gradoffice@example.edu' }
+  ];
+
+  // state
+  let state = {
+    events: [...events],
+    view: 'list',
+    dark: true
+  };
+
+  // helpers
+  function el(tag, attrs={}, ...children){
+    const node = document.createElement(tag);
+    for(const k in attrs){
+      if(k.startsWith('on') && typeof attrs[k] === 'function') node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+      else if(k === 'html') node.innerHTML = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    }
+    children.flat().forEach(c => { if(c!=null) node.append(typeof c==='string' ? document.createTextNode(c) : c); });
+    return node;
+  }
+
+  function formatDate(d){
+    // expects YYYY-MM-DD
+    try{
+      const parts = d.split('-');
+      const dt = new Date(Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+      return dt.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' });
+    }catch(e){ return d; }
+  }
+
+  // rendering
+  function renderList(filtered){
+    const container = document.getElementById('list');
+    container.innerHTML = '';
+    if(!filtered.length){
+      container.append(el('div',{style:'grid-column:1/-1;padding:20px;text-align:center;color:var(--muted)'}, 'No events match your filters.'));
+      return;
+    }
+    filtered.forEach(ev => {
+      const card = el('div',{class:'card'});
+      card.append(
+        el('h3',{}, ev.title),
+        el('div',{class:'muted'}, `${ev.organizer} • ${ev.category}`),
+        el('div',{class:'meta-row'}, el('span',{class:'pill'}, formatDate(ev.date)), el('span',{class:'pill'}, ev.time), el('span',{class:'pill'}, ev.location)),
+        el('div',{class:'desc'}, truncate(ev.description,160)),
+        el('div',{class:'actions'},
+          el('button',{class:'primary', onClick:()=>openEventModal(ev)}, 'Details & RSVP'),
+          el('button',{onClick:()=>rsvpEvent(ev.id)}, 'RSVP ('+ (ev.rsvps||0) +')'),
+          el('a',{href:`mailto:${ev.contact}?subject=${encodeURIComponent(ev.title+' - RSVP')}`}, 'Contact')
+        )
+      );
+      container.append(card);
+    });
+  }
+
+  function renderCalendar(filtered){
+    // simple week columns Monday..Sunday
+    const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const grid = document.getElementById('calendarGrid');
+    grid.innerHTML = '';
+    days.forEach(day=>{
+      const col = el('div',{class:'day-col'});
+      col.append(el('h4',{},day));
+      const dayEvents = filtered.filter(e => e.day === day).sort((a,b)=> a.time.localeCompare(b.time));
+      if(!dayEvents.length){
+        col.append(el('div',{style:'color:rgba(220,230,255,0.6);font-size:13px'}, '—'));
+      } else {
+        dayEvents.forEach(ev=>{
+          const link = el('a',{href:'#',class:'event-chip', onClick:(e)=>{ e.preventDefault(); openEventModal(ev); }}, `${ev.time} — ${ev.title}`);
+          col.append(link);
+        });
+      }
+      grid.append(col);
+    });
+  }
+
+  function render(){
+    const filtered = getFilteredEvents();
+    if(state.view === 'list'){
+      document.getElementById('list').style.display = 'grid';
+      document.getElementById('calendar').style.display = 'none';
+      renderList(filtered);
+    } else {
+      document.getElementById('list').style.display = 'none';
+      document.getElementById('calendar').style.display = 'block';
+      renderCalendar(filtered);
+    }
+  }
+
+  function truncate(s,n=140){ return s && s.length>n ? s.slice(0,n-1)+'…' : (s||''); }
+
+  // modal
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalContent = document.getElementById('modalContent');
+
+  function openEventModal(ev){
+    modalContent.innerHTML = '';
+    modalContent.append(
+      el('h2',{},ev.title),
+      el('div',{class:'muted'}, `${ev.organizer} • ${ev.category}`),
+      el('div',{style:'margin:8px 0'}, el('strong',{}, formatDate(ev.date)), ' • ', ev.time),
+      el('div',{style:'margin:8px 0;color:var(--muted)'}, ev.location),
+      el('div',{style:'margin:8px 0'}, ev.description),
+      el('div',{style:'margin-top:12px;display:flex;gap:8px;align-items:center'},
+         el('button',{class:'primary', onClick:()=>rsvpEvent(ev.id)}, `RSVP (${ev.rsvps||0})`),
+         el('a',{href:`mailto:${ev.contact}?subject=${encodeURIComponent('Interested in '+ev.title)}`}, 'Contact Organizer')
+      )
+    );
+    modalBackdrop.style.display = 'flex';
+  }
+
+  function closeModal(){ modalBackdrop.style.display = 'none'; }
+
+  function rsvpEvent(id){
+    const ev = state.events.find(e=>e.id===id);
+    if(!ev) return;
+    ev.rsvps = (ev.rsvps||0) + 1;
+    alert(`Thanks — your RSVP for "${ev.title}" has been noted.`);
+    render();
+    closeModal();
+  }
+
+  // filters & sort
+  function getFilteredEvents(){
+    const q = (document.getElementById('search')?.value||'').trim().toLowerCase();
+    const cat = (document.getElementById('filterCategory')?.value||'');
+    const day = (document.getElementById('filterDay')?.value||'');
+    const sort = (document.getElementById('sortBy')?.value||'date');
+
+    let list = state.events.filter(e=>{
+      const hay = (e.title+' '+e.organizer+' '+e.description+' '+e.location+' '+e.category).toLowerCase();
+      return (!q || hay.includes(q)) && (!cat || e.category===cat) && (!day || e.day===day);
+    });
+
+    if(sort==='date'){
+      list.sort((a,b)=> (a.date||'').localeCompare(b.date||''));
+    } else if(sort==='popularity'){
+      list.sort((a,b)=> (b.rsvps||0) - (a.rsvps||0));
+    }
+    return list;
+  }
+
+  // CSV export
+  function exportCSV(){
+    const rows = getFilteredEvents();
+    const header = ['Title','Organizer','Category','Date','Time','Day','Location','RSVPs','Contact','Description'];
+    const data = rows.map(r=> [r.title,r.organizer,r.category,r.date,r.time,r.day,r.location,r.rsvps||0,r.contact,r.description]);
+    const csv = [header,...data].map(row=> row.map(cell=> `"${String(cell||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv],{type:'text/csv'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'events.csv'; a.click();
+  }
+
+  // init wiring
+  document.addEventListener('DOMContentLoaded', ()=> {
+    // view toggle
+    document.querySelectorAll('.view-btn').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        document.querySelectorAll('.view-btn').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        state.view = b.dataset.view;
+        render();
+      });
+    });
+
+    // controls
+    ['search','filterCategory','filterDay','sortBy'].forEach(id=>{
+      const elc = document.getElementById(id);
+      if(elc) elc.addEventListener('input', ()=> render());
+    });
+
+    document.getElementById('exportBtn')?.addEventListener('click', exportCSV);
+    document.getElementById('printBtn')?.addEventListener('click', ()=> window.print());
+
+    document.getElementById('closeModal')?.addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop')?.addEventListener('click', (e)=>{ if(e.target === document.getElementById('modalBackdrop')) closeModal(); });
+
+    // initial render
+    render();
+  });
+  </script>
+</body>
+</html>

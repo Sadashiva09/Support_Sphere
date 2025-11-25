@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Academic Tutoring — Directory (Glass)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #061226; /* deep navy for dark theme toggle default */
+      --bg-light: #e9eefb;
+      --accent-1: #5b6bff;
+      --accent-2: #9b59ff;
+      --glass-border: rgba(255,255,255,0.10);
+      --muted-light: rgba(30,41,59,0.6);
+      --muted-dark: rgba(220,230,255,0.78);
+      --card-radius: 14px;
+      --card-shadow: 0 18px 40px rgba(32,40,90,0.12);
+      --glass-blur: 8px;
+      font-family: 'Poppins', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background:
+        radial-gradient(800px 400px at 10% 12%, rgba(91,107,255,0.08), transparent 8%),
+        radial-gradient(700px 350px at 90% 86%, rgba(155,89,255,0.06), transparent 10%),
+        linear-gradient(180deg,var(--bg-1), #0b2545 100%);
+      color: var(--muted-dark);
+      -webkit-font-smoothing:antialiased;
+      padding:36px 18px;
+    }
+
+    /* Light theme helper class */
+    .theme-light body, .light { --bg-1: var(--bg-light); --muted-dark: var(--muted-light); background: linear-gradient(180deg,var(--bg-1), #e1e8ff 100%); color: var(--muted-light); }
+
+    .wrap{max-width:1180px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 10px 30px rgba(59,91,253,0.12)}
+    .title h1{margin:0;font-size:20px;color:white}
+    .title p{margin:4px 0 0;color:rgba(220,230,255,0.85);font-size:13px}
+
+    .controls-panel{
+      display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px;border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 24px rgba(2,6,23,0.45);
+      backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+    }
+
+    .search{flex:1;min-width:220px}
+    .search input{width:100%;padding:12px 14px;border-radius:12px;border:none;background:transparent;color:inherit;outline:none;font-size:14px}
+
+    .select, .btn, .tiny{
+      padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:rgba(220,230,255,0.85);cursor:pointer;font-size:13px;
+    }
+    .btn-primary{
+      padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;cursor:pointer;box-shadow:0 10px 30px rgba(6,182,212,0.10)
+    }
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px;align-items:start}
+
+    /* Card uses column layout to keep actions pinned at bottom and avoid overlap */
+    .card{
+      border-radius:var(--card-radius);padding:16px;display:flex;flex-direction:column;justify-content:space-between;
+      min-height:220px;background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);box-shadow:var(--card-shadow);backdrop-filter: blur(6px) saturate(118%);transition:transform .22s ease, box-shadow .22s ease, border-color .18s ease;overflow:hidden;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(2,6,23,0.65);border-color: rgba(255,255,255,0.18)}
+
+    .card-top{display:flex;gap:12px;align-items:flex-start}
+    .card-bottom{display:flex;flex-direction:column;gap:12px}
+
+    .avatar{width:72px;height:72px;border-radius:12px;overflow:hidden;flex-shrink:0;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;background:linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .info{flex:1}
+    .name{font-size:15px;margin:0;color:white;font-weight:600}
+    .role{margin:6px 0 8px;color:rgba(220,230,255,0.8);font-size:13px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.10));color:white;border:1px solid rgba(255,255,255,0.04)}
+
+    /* clamp bio to fixed lines to avoid tall cards; keeps grid tidy */
+    .bio{
+      margin:8px 0 0;color:rgba(220,230,255,0.88);font-size:13px;
+      display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;
+    }
+
+    .attributes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .attr{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);color:rgba(220,230,255,0.9);border:1px solid rgba(255,255,255,0.04)}
+
+    .actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .actions a{padding:8px 12px;border-radius:10px;border:none;font-size:13px;text-decoration:none;cursor:pointer}
+    .contact{background:linear-gradient(90deg, rgba(220,255,200,0.06), rgba(187,247,208,0.05));color:#dfffe6;border:1px solid rgba(255,255,255,0.04)}
+    .book{background:linear-gradient(90deg, rgba(219,234,254,0.06), rgba(233,213,255,0.05));color:#e6f0ff;border:1px solid rgba(255,255,255,0.04)}
+    .details{background:transparent;color:rgba(220,230,255,0.8);border:1px solid rgba(255,255,255,0.04)}
+
+    footer{margin-top:20px;text-align:center;color:rgba(220,230,255,0.72);font-size:13px}
+
+    .modal-backdrop{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.75));display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{max-width:720px;background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.12);backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);}
+    .close{position:absolute;right:18px;top:18px;border:none;background:transparent;color:var(--muted-dark);font-size:18px;cursor:pointer}
+
+    @media (max-width:820px){
+      header{flex-direction:column;align-items:flex-start}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+      .avatar{width:64px;height:64px}
+      .title h1{color:#0f172a}
+      .title p{color:var(--muted-light)}
+    }
+
+    /* entry animation */
+    .card {opacity:0; transform: translateY(8px); animation: appear .36s ease forwards}
+    .card:nth-child(1){animation-delay:.03s}
+    .card:nth-child(2){animation-delay:.06s}
+    .card:nth-child(3){animation-delay:.09s}
+    @keyframes appear{to{opacity:1; transform:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AT</div>
+        <div class="title">
+          <h1>Academic Tutoring — Directory</h1>
+          <p>Verified tutors, subjects, rates, modes and contact — easy to search and book.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="exportBtn" class="tiny">Export CSV</button>
+        <button id="printBtn" class="tiny">Print</button>
+      </div>
+    </header>
+
+    <div class="controls-panel" role="region" aria-label="Filters">
+      <div class="search">
+        <input id="search" placeholder="Search by tutor, subject, level or city (e.g. Calculus, Grade 10, Online)" aria-label="Search tutors">
+      </div>
+
+      <select id="filterSubject" class="select tiny" aria-label="Filter by subject">
+        <option value="">All subjects</option>
+      </select>
+
+      <select id="filterMode" class="select tiny" aria-label="Filter by mode">
+        <option value="">Any mode</option>
+        <option value="Online">Online</option>
+        <option value="In-person">In-person</option>
+        <option value="Hybrid">Hybrid</option>
+      </select>
+
+      <select id="sortBy" class="select tiny" aria-label="Sort tutors">
+        <option value="name">Sort: Name (A–Z)</option>
+        <option value="rating">Sort: Rating (high → low)</option>
+        <option value="rate">Sort: Hourly rate (low → high)</option>
+      </select>
+
+      <button id="themeToggle" class="btn-primary" title="Toggle dark/light">Toggle theme</button>
+    </div>
+
+    <main>
+      <section id="list" class="grid" aria-live="polite"></section>
+    </main>
+
+    <footer>Tip: Use filters to find tutors by subject, mode, and hourly rate. Click "Book" to send a booking email.</footer>
+  </div>
+
+  <!-- modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button id="closeModal" class="close" aria-label="Close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Tutors data ----------
+const tutors = [
+  {id:'t01', name:'Dr. Rakesh Iyer', role:'Senior Mathematics Tutor', subjects:'Calculus, Linear Algebra, SAT Math', rate:1200, rating:4.9, mode:'Online', phone:'+91-9810012345', email:'rakesh.iyer@example.com', location:'Bengaluru', qualifications:'Ph.D. Mathematics (IISc); 12 yrs tutoring', bio:'Specialises in advanced calculus and olympiad training. Structured lesson plans and past paper drills.', availabilityScore:8},
+  {id:'t02', name:'Ms. Meera Singh', role:'Science Tutor', subjects:'Physics, Chemistry (Class 9–12)', rate:900, rating:4.8, mode:'Hybrid', phone:'+91-9123456700', email:'meera.singh@example.com', location:'Delhi', qualifications:'M.Sc. Physics; 7 yrs experience', bio:'Concept-first teaching with practical examples and experiments for engagement.', availabilityScore:7},
+  {id:'t03', name:'Mr. Aditya Rao', role:'Computer Science Tutor', subjects:'Programming, Data Structures, Algorithms', rate:1500, rating:4.7, mode:'Online', phone:'+91-9988776655', email:'aditya.rao@example.com', location:'Hyderabad', qualifications:'B.Tech CS; ex-software engineer', bio:'Hands-on coding sessions, project-based learning, interview prep.', availabilityScore:9},
+  {id:'t04', name:'Ms. Priya Kaur', role:'English & Writing Tutor', subjects:'English, Essay Writing, IELTS', rate:850, rating:4.6, mode:'In-person', phone:'+91-9445566778', email:'priya.kaur@example.com', location:'Chandigarh', qualifications:'MA English; 6 yrs teaching', bio:'Focus on structure, vocabulary expansion and exam techniques.', availabilityScore:6},
+  {id:'t05', name:'Mr. Sunil Verma', role:'Economics Tutor', subjects:'Microeconomics, Macroeconomics', rate:1000, rating:4.5, mode:'Hybrid', phone:'+91-9800123001', email:'sunil.verma@example.com', location:'Lucknow', qualifications:'M.A. Economics; 8 yrs experience', bio:'Graph-based intuitive explanations and past-year question strategies.', availabilityScore:7},
+  {id:'t06', name:'Ms. Anjali Mehta', role:'Biology Tutor', subjects:'Biology, NEET Coaching', rate:1400, rating:4.8, mode:'Online', phone:'+91-9700011223', email:'anjali.mehta@example.com', location:'Pune', qualifications:'M.Sc Biology; NEET coaching 5 yrs', bio:'Clear diagrams, mnemonic techniques and regular tests.', availabilityScore:8},
+  {id:'t07', name:'Mr. Rohit Bansal', role:'Physics Tutor', subjects:'Mechanics, Electromagnetism', rate:1100, rating:4.6, mode:'In-person', phone:'+91-9554433221', email:'rohit.bansal@example.com', location:'Kolkata', qualifications:'M.Sc Physics; school & college tutoring', bio:'Problem-solving focus with timed practice.', availabilityScore:5},
+  {id:'t08', name:'Ms. Shruti Patel', role:'Chemistry Tutor', subjects:'Organic Chemistry, Physical Chemistry', rate:1300, rating:4.7, mode:'Online', phone:'+91-9332211005', email:'shruti.patel@example.com', location:'Ahmedabad', qualifications:'Ph.D. Chemistry; 6 yrs tutoring', bio:'Mechanism-first approach and lab-application context.', availabilityScore:6},
+  {id:'t09', name:'Mr. Kunal Sharma', role:'Computer Science & Maths', subjects:'Discrete Math, Algorithms', rate:1000, rating:4.4, mode:'Hybrid', phone:'+91-9012345600', email:'kunal.sharma@example.com', location:'Jaipur', qualifications:'B.Tech; competitive programming coach', bio:'Competitive programming training and problem sets.', availabilityScore:9},
+  {id:'t10', name:'Ms. Isha Rao', role:'Language Tutor', subjects:'Hindi, Sanskrit, Language Skills', rate:700, rating:4.3, mode:'In-person', phone:'+91-8899776655', email:'isha.rao@example.com', location:'Gurgaon', qualifications:'MA Linguistics; 5 yrs experience', bio:'Conversational practice and grammar building.', availabilityScore:7},
+  {id:'t11', name:'Dr. Neeraj Gupta', role:'Statistics Tutor', subjects:'Statistics, Probability', rate:1600, rating:4.9, mode:'Online', phone:'+91-8123456789', email:'neeraj.gupta@example.com', location:'Ahmedabad', qualifications:'Ph.D. Statistics; 10 yrs teaching', bio:'Real data examples, R/Python based assignments.', availabilityScore:8},
+  {id:'t12', name:'Ms. Ananya Sen', role:'Primary Education Tutor', subjects:'Foundational Math & Reading', rate:600, rating:4.5, mode:'In-person', phone:'+91-7766554433', email:'ananya.sen@example.com', location:'Shillong', qualifications:'B.Ed; early childhood specialist', bio:'Play-based learning and parent reports.', availabilityScore:6}
+];
+
+// ---------- State ----------
+let state = { data: [...tutors], dark: true };
+
+// ---------- Helpers ----------
+function el(tag, attrs = {}, ...children){
+  const node = document.createElement(tag);
+  for(const k in attrs){
+    if(k.startsWith('on') && typeof attrs[k] === 'function') node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+    else if(k === 'html') node.innerHTML = attrs[k];
+    else node.setAttribute(k, attrs[k]);
+  }
+  children.flat().forEach(c => node.append(typeof c === 'string' ? document.createTextNode(c) : c));
+  return node;
+}
+
+function truncate(s,n){ return s && s.length>n ? s.slice(0,n-1)+'…' : (s||''); }
+
+// ----- Avatar generator -----
+function makeAvatarDataUrl(name, id){
+  const initials = name.split(' ').map(n=>n[0]).slice(0,2).join('');
+  const palette = [['#e6f0ff','#cfe0ff'], ['#f3e9ff','#e7d9ff'], ['#e8fff7','#d8f7ee']];
+  const p = palette[id.charCodeAt(0) % palette.length];
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>
+    <defs><linearGradient id='g${id}' x1='0' x2='1' y1='0' y2='1'>
+      <stop offset='0' stop-color='${p[0]}'/>
+      <stop offset='1' stop-color='${p[1]}'/>
+    </linearGradient></defs>
+    <rect width='100%' height='100%' rx='18' fill='url(#g${id})'/>
+    <text x='50%' y='56%' font-size='56' font-family='Poppins' font-weight='700' text-anchor='middle' fill='#071033'>${initials}</text>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+// ---------- Render List ----------
+function renderList(items){
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+
+  if(!items.length){
+    return list.append(el('div',{style:'grid-column:1/-1;text-align:center;padding:20px;color:#999'},'No tutors found.'));
+  }
+
+  items.forEach(t => {
+    const avatar = el('div',{class:'avatar'});
+    const img = document.createElement('img');
+    img.src = makeAvatarDataUrl(t.name,t.id);
+    avatar.appendChild(img);
+
+    const name = el('h3',{class:'name'}, t.name);
+    const meta = el('div',{class:'role'}, `${t.role} • ${t.location}`);
+
+    const tags = el('div',{class:'tags'});
+    t.subjects.split(',').slice(0,3).forEach(s=> tags.appendChild(el('span',{class:'tag'},s.trim())));
+
+    const bio = el('p',{class:'bio'}, truncate(t.bio,130));
+
+    const attrs = el('div',{class:'attributes'});
+    attrs.append(
+  el('span',{class:'attr'},`⭐ ${t.rating}`),
+  el('span',{class:'attr'},t.mode)
+);
+
+    const mailto = `mailto:${t.email}?subject=Tutoring Inquiry`;
+    const actions = el('div',{class:'actions'},
+      el('a',{href:mailto,class:'contact'},'Contact'),
+      el('a',{href:mailto,class:'book'},'Book'),
+      el('a',{href:'#',onclick:e=>{e.preventDefault();openDetails(t)},class:'details'},'Details')
+    );
+
+    const card = el('article',{class:'card'},
+      el('div',{class:'card-top'}, avatar, el('div',{class:'info'},name,meta,tags)),
+      el('div',{class:'card-bottom'},bio,attrs,actions)
+    );
+
+    list.append(card);
+  });
+}
+
+// ---------- Modal ----------
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalContent = document.getElementById('modalContent');
+
+function openDetails(t){
+  modalContent.innerHTML = `
+    <h2>${t.name}</h2>
+    <p>${t.role} — ${t.location}</p>
+    <p><b>Subjects:</b> ${t.subjects}</p>
+    <p><b>Mode:</b> ${t.mode} • <b>Rating:</b> ${t.rating}</p>
+    <p>${t.qualifications}</p>
+    <p>${t.bio}</p>
+  `;
+  modalBackdrop.style.display = 'flex';
+}
+
+function closeModal(){
+  modalBackdrop.style.display = 'none';
+}
+
+document.getElementById('closeModal').addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', e=>{ if(e.target===modalBackdrop) closeModal() });
+
+
+// ---------- Filters ----------
+function populateSubjects(){
+  const sel = document.getElementById('filterSubject');
+  const set = new Set();
+
+  tutors.forEach(t=> t.subjects.split(',').forEach(s=> set.add(s.trim())));
+  sel.querySelectorAll('option:not(:first-child)').forEach(o=>o.remove());
+
+  [...set].sort().forEach(s=>{
+    const o=document.createElement('option');
+    o.value=s;o.textContent=s;sel.appendChild(o);
+  });
+}
+
+function getFiltered(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const subj = document.getElementById('filterSubject').value;
+  const mode = document.getElementById('filterMode').value;
+  const sort = document.getElementById('sortBy').value;
+
+  let list = tutors.filter(t=>{
+    const hay = (t.name+t.role+t.subjects+t.location).toLowerCase();
+    return (!q || hay.includes(q))
+        && (!subj || t.subjects.toLowerCase().includes(subj.toLowerCase()))
+        && (!mode || t.mode===mode);
+  });
+
+  if(sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+  if(sort==='rate') list.sort((a,b)=>a.rate-b.rate);
+
+  return list;
+}
+
+function refresh(){
+  renderList(getFiltered());
+}
+
+
+// ---------- CSV Export ----------
+function toCSV(items){
+  const header = ['Name','Role','Subjects','Rating','Mode','Phone','Email','Location','Qualifications','Bio'];
+const rows = items.map(i => [
+  i.name,i.role,i.subjects,i.rating,i.mode,i.phone,i.email,i.location,i.qualifications,i.bio
+]);
+
+  return [header,...rows]
+    .map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(','))
+    .join('\n');
+}
+
+
+// ---------- Init ----------
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.getElementById('search').addEventListener('input',refresh);
+  document.getElementById('filterSubject').addEventListener('change',refresh);
+  document.getElementById('filterMode').addEventListener('change',refresh);
+  document.getElementById('sortBy').addEventListener('change',refresh);
+
+  document.getElementById('exportBtn').addEventListener('click',()=>{
+    const csv = toCSV(getFiltered());
+    const blob = new Blob([csv],{type:'text/csv'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='tutors.csv';
+    a.click();
+  });
+
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+
+  document.getElementById('themeToggle').addEventListener('click',()=>{
+    state.dark=!state.dark;
+    document.body.classList.toggle('light-theme');
+  });
+
+  populateSubjects();
+  refresh();
+});
+
+  </script>
+</body>
+</html>

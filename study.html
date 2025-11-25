@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Academic Hub — Tutors & Study Groups (Glass)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #061226;
+      --bg-light: #e9eefb;
+      --accent-1: #5b6bff;
+      --accent-2: #9b59ff;
+      --glass-border: rgba(255,255,255,0.10);
+      --muted-light: rgba(30,41,59,0.7);
+      --muted-dark: rgba(220,230,255,0.88);
+      --card-radius: 14px;
+      --card-shadow: 0 18px 40px rgba(32,40,90,0.12);
+      --glass-blur: 10px;
+      font-family: 'Poppins', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background:
+        radial-gradient(800px 400px at 10% 12%, rgba(91,107,255,0.08), transparent 8%),
+        radial-gradient(700px 350px at 90% 86%, rgba(155,89,255,0.06), transparent 10%),
+        linear-gradient(180deg,var(--bg-1), #0b2545 100%);
+      color:var(--muted-dark);
+      -webkit-font-smoothing:antialiased;
+      padding:34px 18px;
+    }
+
+    .wrap{max-width:1200px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:68px;height:68px;border-radius:14px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 10px 30px rgba(59,91,253,0.12)}
+    .title h1{margin:0;font-size:20px;color:white}
+    .title p{margin:4px 0 0;color:var(--muted-dark);font-size:13px}
+
+    .controls-panel{
+      display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 24px rgba(2,6,23,0.45);
+      backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+      margin-bottom:14px;
+    }
+    .tabs{display:flex;gap:8px}
+    .tab{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted-dark);cursor:pointer}
+    .tab.active{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;box-shadow:0 8px 20px rgba(6,182,212,0.08)}
+
+    .search{flex:1;min-width:240px}
+    .search input{width:100%;padding:12px 14px;border-radius:12px;border:none;background:transparent;color:inherit;outline:none;font-size:14px}
+    .select, .tiny{padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted-dark);cursor:pointer;font-size:13px}
+    .btn-primary{padding:9px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;cursor:pointer;box-shadow:0 10px 30px rgba(6,182,212,0.10)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:8px;align-items:start}
+
+    .card{
+      border-radius:var(--card-radius);padding:16px;display:flex;flex-direction:column;gap:12px;
+      min-height:160px;background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);box-shadow:var(--card-shadow);backdrop-filter: blur(6px) saturate(118%);transition:transform .22s ease, box-shadow .22s ease;overflow:hidden;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(2,6,23,0.65)}
+
+    .card-row{display:flex;gap:12px;align-items:flex-start}
+    .avatar{width:72px;height:72px;border-radius:12px;overflow:hidden;flex-shrink:0;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .info{flex:1}
+    .name{font-size:15px;margin:0;color:white;font-weight:600}
+    .meta{margin:6px 0 8px;color:var(--muted-dark);font-size:13px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.10));color:white;border:1px solid rgba(255,255,255,0.04)}
+    .bio{margin:8px 0 0;color:rgba(220,230,255,0.88);font-size:13px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+    .group-meta{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.04);color:rgba(220,230,255,0.9);border:1px solid rgba(255,255,255,0.04)}
+
+    .actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .actions a, .actions button{padding:8px 12px;border-radius:10px;border:none;font-size:13px;text-decoration:none;cursor:pointer}
+    .contact{background:linear-gradient(90deg,#e6f7ff,#dff0ff);color:#0b5566;border:1px solid rgba(255,255,255,0.04)}
+    .join{background:linear-gradient(90deg,#dbeafe,#e9d5ff);color:#0b1940;border:1px solid rgba(255,255,255,0.04)}
+    .details{background:transparent;color:var(--muted-dark);border:1px solid rgba(255,255,255,0.04)}
+
+    .controls-right{display:flex;gap:8px;align-items:center}
+
+    footer{margin-top:20px;text-align:center;color:rgba(220,230,255,0.72);font-size:13px}
+
+    .modal-backdrop{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.75));display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{max-width:760px;background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.12);backdrop-filter: blur(10px)}
+    .close{position:absolute;right:18px;top:18px;border:none;background:transparent;color:var(--muted-dark);font-size:18px;cursor:pointer}
+
+    .form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .input, textarea, select{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;width:100%;}
+
+    @media (max-width:920px){
+      .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+      .avatar{width:64px;height:64px}
+      header{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AH</div>
+        <div class="title">
+          <h1>Study Groups</h1>
+          <p>Tutors & Study Groups — connect, learn, and join sessions for free.</p>
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <button id="exportBtn" class="tiny">Export CSV</button>
+        <button id="printBtn" class="tiny">Print</button>
+      </div>
+    </header>
+
+    <div class="controls-panel" role="region" aria-label="Controls">
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button class="tab active" data-view="tutors">Tutors</button>
+        <button class="tab" data-view="groups">Study Groups</button>
+      </div>
+
+      <div class="search">
+        <input id="search" placeholder="Search (tutor/group, subject, city, day)..." aria-label="Search">
+      </div>
+
+      <select id="filterSubject" class="select tiny" aria-label="Filter subject"><option value="">All subjects</option></select>
+      <select id="filterMode" class="select tiny" aria-label="Filter mode"><option value="">Any mode</option><option>Online</option><option>In-person</option><option>Hybrid</option></select>
+      <select id="filterDay" class="select tiny" aria-label="Filter day"><option value="">Any day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+
+      <select id="sortBy" class="select tiny" aria-label="Sort"><option value="name">Sort: Name (A–Z)</option><option value="rating">Sort: Rating (high→low)</option></select>
+
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button id="createGroupBtn" class="btn-primary">Create Group</button>
+        <button id="themeToggle" class="tiny">Toggle theme</button>
+      </div>
+    </div>
+
+    <main>
+      <section id="list" class="grid" aria-live="polite"></section>
+    </main>
+
+    <footer>All tutoring and study groups listed here are free. Use "Create Group" to add a study group for your class.</footer>
+  </div>
+
+  <!-- modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button id="closeModal" class="close" aria-label="Close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Create Group Modal (simple form) -->
+  <div id="createBackdrop" class="modal-backdrop" style="display:none;">
+    <div class="modal" role="document">
+      <button id="closeCreate" class="close" aria-label="Close">✕</button>
+      <div id="createContent">
+        <h3>Create Study Group</h3>
+        <div class="form-row">
+          <input id="g_subject" class="input" placeholder="Subject (e.g. Calculus)" />
+          <input id="g_title" class="input" placeholder="Group title (short)" />
+        </div>
+        <div class="form-row">
+          <input id="g_facilitator" class="input" placeholder="Facilitator name / contact" />
+          <input id="g_email" class="input" placeholder="Facilitator email" />
+        </div>
+        <div class="form-row">
+          <select id="g_day" class="input"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+          <input id="g_time" class="input" placeholder="Time (e.g. Sat 6:00 PM)" />
+        </div>
+        <div class="form-row">
+          <select id="g_mode" class="input"><option>Online</option><option>In-person</option><option>Hybrid</option></select>
+          <input id="g_location" class="input" placeholder="Location or meeting link" />
+        </div>
+        <textarea id="g_desc" class="input" rows="3" placeholder="Short description"></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+          <button id="createSubmit" class="btn-primary">Create</button>
+          <button id="createCancel" class="tiny">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // ---------- DATA ----------
+  const tutors = [
+    {id:'t01', name:'Dr. Rakesh Iyer', role:'Senior Mathematics Tutor', subjects:'Calculus, Linear Algebra, SAT Math', rating:4.9, mode:'Online', phone:'+91-9810012345', email:'rakesh.iyer@example.com', location:'Bengaluru', qualifications:'Ph.D. Mathematics (IISc); 12 yrs tutoring', bio:'Specialises in advanced calculus and olympiad training.'},
+    {id:'t02', name:'Ms. Meera Singh', role:'Science Tutor', subjects:'Physics, Chemistry', rating:4.8, mode:'Hybrid', phone:'+91-9123456700', email:'meera.singh@example.com', location:'Delhi', qualifications:'M.Sc. Physics; 7 yrs experience', bio:'Concept-first teaching with experiments.'},
+    {id:'t03', name:'Mr. Aditya Rao', role:'Computer Science Tutor', subjects:'Programming, Data Structures, Algorithms', rating:4.7, mode:'Online', phone:'+91-9988776655', email:'aditya.rao@example.com', location:'Hyderabad', qualifications:'B.Tech CS; ex-software engineer', bio:'Hands-on project-based tutoring.'},
+    {id:'t04', name:'Ms. Priya Kaur', role:'English Tutor', subjects:'English, Essay Writing, IELTS', rating:4.6, mode:'In-person', phone:'+91-9445566778', email:'priya.kaur@example.com', location:'Chandigarh', qualifications:'MA English', bio:'Focus on structure and vocabulary.'}
+  ];
+
+  const groups = [
+    {id:'g01', subject:'Calculus', title:'Calculus Problem Solving (Weeknight)', facilitator:'Dr. Rakesh Iyer', email:'rakesh.iyer@example.com', day:'Wednesday', time:'7:00 PM', mode:'Online', location:'Zoom: https://zoom.example/abc', capacity:20, members:12, description:'Weekly problem-solving session focusing on integrals and series.'},
+    {id:'g02', subject:'Physics', title:'Kinematics Group (Weekend)', facilitator:'Mr. Rohit Bansal', email:'rohit.bansal@example.com', day:'Saturday', time:'5:00 PM', mode:'In-person', location:'Kolkata — Community Hall Room 2', capacity:15, members:9, description:'Hands-on problem sets and concept demos.'},
+    {id:'g03', subject:'Algorithms', title:'Algo Interview Prep', facilitator:'Mr. Kunal Sharma', email:'kunal.sharma@example.com', day:'Sunday', time:'4:00 PM', mode:'Hybrid', location:'Google Meet: https://meet.example/alg', capacity:30, members:22, description:'Focused on DSA patterns and mock interviews.'},
+    {id:'g04', subject:'Biology', title:'NEET Revision Group', facilitator:'Ms. Anjali Mehta', email:'anjali.mehta@example.com', day:'Friday', time:'6:00 PM', mode:'Online', location:'Discord: invite link', capacity:25, members:15, description:'Revision and test series for NEET aspirants.'}
+  ];
+
+  // ---------- STATE ----------
+  let state = {
+    view: 'tutors', // 'tutors' or 'groups'
+    tutors: [...tutors],
+    groups: [...groups],
+    dark: true
+  };
+
+  // ---------- HELPERS ----------
+  function el(tag, attrs = {}, ...children){
+    const node = document.createElement(tag);
+    for(const k in attrs){
+      if(k.startsWith('on') && typeof attrs[k] === 'function') node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+      else if(k === 'html') node.innerHTML = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    }
+    children.flat().forEach(c => { if(c != null) node.append(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return node;
+  }
+
+  function makeAvatarDataUrl(name, id){
+    const initials = name.split(' ').map(n=>n[0]).slice(0,2).join('');
+    const palette = [['#e6f0ff','#cfe0ff'], ['#f3e9ff','#e7d9ff'], ['#e8fff7','#d8f7ee']];
+    const p = palette[id.charCodeAt(0) % palette.length];
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><defs><linearGradient id='g${id}' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='${p[0]}'/><stop offset='1' stop-color='${p[1]}'/></linearGradient></defs><rect width='100%' height='100%' rx='18' fill='url(#g${id})'/><text x='50%' y='56%' font-family='Poppins, Arial' font-weight='700' font-size='56' text-anchor='middle' fill='#071033' dominant-baseline='middle'>${initials}</text></svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  function truncate(s, n=140){ return s && s.length>n ? s.slice(0,n-1)+'…' : (s||''); }
+
+  // ---------- RENDER ----------
+  function renderTutors(list){
+    const container = document.getElementById('list');
+    container.innerHTML = '';
+    if(!list.length) return container.append(el('div',{style:'grid-column:1/-1;padding:28px;text-align:center;color:var(--muted-dark)'}, 'No tutors found.'));
+    list.forEach(t=>{
+      const avatar = el('div',{class:'avatar'}, el('img',{src:makeAvatarDataUrl(t.name,t.id), alt:t.name+' avatar'}));
+      const name = el('h3',{class:'name'}, t.name);
+      const meta = el('div',{class:'meta'}, `${t.role} • ${t.location}`);
+      const tags = el('div',{class:'tags'});
+      (t.subjects||'').split(',').slice(0,3).forEach(s=> tags.appendChild(el('span',{class:'tag'}, s.trim())));
+      const bio = el('div',{class:'bio'}, truncate(t.bio,120));
+      const actions = el('div',{class:'actions'},
+        el('a',{href:`mailto:${t.email}?subject=${encodeURIComponent('Tutoring inquiry')}`, class:'contact'}, 'Contact'),
+        el('a',{href:`mailto:${t.email}?subject=${encodeURIComponent('Booking request')}`, class:'join'}, 'Book'),
+        el('button',{class:'details', onClick:()=>openTutorModal(t)}, 'Details')
+      );
+      const card = el('article',{class:'card'}, el('div',{class:'card-row'}, avatar, el('div',{class:'info'}, name, meta, tags, bio, actions)));
+      container.append(card);
+    });
+  }
+
+  function renderGroups(list){
+    const container = document.getElementById('list');
+    container.innerHTML = '';
+    if(!list.length) return container.append(el('div',{style:'grid-column:1/-1;padding:28px;text-align:center;color:var(--muted-dark)'}, 'No study groups found.'));
+    list.forEach(g=>{
+      const avatar = el('div',{class:'avatar'}, el('img',{src:makeAvatarDataUrl(g.title,g.id), alt:g.title+' avatar'}));
+      const title = el('h3',{class:'name'}, g.title);
+      const meta = el('div',{class:'meta'}, `${g.subject} • ${g.mode} • ${g.location.split(' ')[0] || g.location}`);
+      const when = el('div',{class:'group-meta'}, el('span',{class:'pill'}, `${g.day} • ${g.time}`), el('span',{class:'pill'}, `${g.members}/${g.capacity} members`));
+      const desc = el('div',{class:'bio'}, truncate(g.description,140));
+      const actions = el('div',{class:'actions'},
+        el('a',{href:`mailto:${g.email}?subject=${encodeURIComponent('Join study group: '+g.title)}`, class:'contact'}, 'Contact Facilitator'),
+        el('button',{class:'join', onClick:()=>joinGroup(g)}, 'Join Group'),
+        el('button',{class:'details', onClick:()=>openGroupModal(g)}, 'Details')
+      );
+      const card = el('article',{class:'card'}, el('div',{class:'card-row'}, avatar, el('div',{class:'info'}, title, meta, when, desc, actions)));
+      container.append(card);
+    });
+  }
+
+  function render(){
+    const list = state.view === 'tutors' ? getFilteredTutors() : getFilteredGroups();
+    if(state.view === 'tutors') renderTutors(list);
+    else renderGroups(list);
+  }
+
+  // ---------- MODALS ----------
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalContent = document.getElementById('modalContent');
+  function openTutorModal(t){
+    modalContent.innerHTML = `
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div style="flex:0 0 110px"><img src="${makeAvatarDataUrl(t.name,t.id)}" style="width:110px;height:110px;border-radius:12px;object-fit:cover"/></div>
+        <div style="flex:1">
+          <h2 style="margin:0">${t.name}</h2>
+          <div style="color:var(--muted-dark);margin:6px 0">${t.role} — ${t.location}</div>
+          <div style="margin:8px 0"><strong>Subjects:</strong> ${t.subjects}</div>
+          <div style="margin:8px 0;color:var(--muted-dark)">${t.qualifications}</div>
+          <div style="margin:10px 0">${t.bio}</div>
+          <div style="display:flex;gap:8px">
+            <a class="btn-primary" href="mailto:${t.email}?subject=${encodeURIComponent('Tutoring inquiry')}">Email</a>
+            <a class="select" href="tel:${t.phone}">Call</a>
+          </div>
+        </div>
+      </div>`;
+    modalBackdrop.style.display='flex';
+  }
+
+  function openGroupModal(g){
+    modalContent.innerHTML = `
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div style="flex:0 0 110px"><img src="${makeAvatarDataUrl(g.title,g.id)}" style="width:110px;height:110px;border-radius:12px;object-fit:cover"/></div>
+        <div style="flex:1">
+          <h2 style="margin:0">${g.title}</h2>
+          <div style="color:var(--muted-dark);margin:6px 0">${g.subject} • ${g.mode} • ${g.location}</div>
+          <div style="margin:8px 0">${g.day} • ${g.time} • ${g.members}/${g.capacity} members</div>
+          <div style="margin:10px 0;color:var(--muted-dark)">${g.description}</div>
+          <div style="display:flex;gap:8px">
+            <a class="btn-primary" href="mailto:${g.email}?subject=${encodeURIComponent('Request to join '+g.title)}">Email Facilitator</a>
+            <button class="select" onclick="joinGroupById('${g.id}')">Join</button>
+          </div>
+        </div>
+      </div>`;
+    modalBackdrop.style.display='flex';
+  }
+
+  function closeModal(){ modalBackdrop.style.display='none'; }
+
+  function joinGroup(g){
+    // attempt to open mail compose to facilitator
+    const subject = encodeURIComponent(`Request to join: ${g.title}`);
+    const body = encodeURIComponent(`Hi ${g.facilitator || ''},%0A%0AI'd like to join the study group "${g.title}".%0APlease let me know next steps.%0A%0AThanks.`);
+    window.location.href = `mailto:${g.email}?subject=${subject}&body=${body}`;
+  }
+  function joinGroupById(id){
+    const g = state.groups.find(x=>x.id===id);
+    if(g) joinGroup(g);
+  }
+
+  // ---------- FILTERS ----------
+  function populateSubjectFilter(){
+    const sel = document.getElementById('filterSubject');
+    if(!sel) return;
+    const s = new Set();
+    state.tutors.forEach(t=> (t.subjects||'').split(',').map(x=>x.trim()).forEach(x=> x && s.add(x)));
+    state.groups.forEach(g=> g.subject && s.add(g.subject));
+    sel.querySelectorAll('option:not(:first-child)').forEach(o=>o.remove());
+    Array.from(s).sort().forEach(v=>{
+      const opt = document.createElement('option'); opt.value=v; opt.textContent=v; sel.appendChild(opt);
+    });
+  }
+
+  function getFilteredTutors(){
+    const q = (document.getElementById('search')?.value||'').trim().toLowerCase();
+    const subj = (document.getElementById('filterSubject')?.value||'');
+    const mode = (document.getElementById('filterMode')?.value||'');
+    const sort = (document.getElementById('sortBy')?.value||'name');
+
+    let list = state.tutors.filter(t=>{
+      const hay = (t.name+' '+t.subjects+' '+t.location+' '+t.role).toLowerCase();
+      return (!q || hay.includes(q)) && (!subj || (t.subjects||'').toLowerCase().includes(subj.toLowerCase())) && (!mode || t.mode===mode);
+    });
+
+    if(sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+    if(sort==='rating') list.sort((a,b)=> (b.rating||0)-(a.rating||0));
+    return list;
+  }
+
+  function getFilteredGroups(){
+    const q = (document.getElementById('search')?.value||'').trim().toLowerCase();
+    const subj = (document.getElementById('filterSubject')?.value||'');
+    const mode = (document.getElementById('filterMode')?.value||'');
+    const day = (document.getElementById('filterDay')?.value||'');
+    const sort = (document.getElementById('sortBy')?.value||'name');
+
+    let list = state.groups.filter(g=>{
+      const hay = (g.title+' '+g.subject+' '+g.location+' '+g.facilitator).toLowerCase();
+      return (!q || hay.includes(q))
+        && (!subj || (g.subject||'').toLowerCase().includes(subj.toLowerCase()))
+        && (!mode || g.mode===mode)
+        && (!day || g.day===day);
+    });
+
+    if(sort==='name') list.sort((a,b)=>a.title.localeCompare(b.title));
+    if(sort==='rating') list.sort((a,b)=> (b.members||0)-(a.members||0)); // fallback sort
+    return list;
+  }
+
+  // ---------- CSV export ----------
+  function toCSVForView(){
+    if(state.view==='tutors'){
+      const items = getFilteredTutors();
+      const header = ['Name','Role','Subjects','Rating','Mode','Phone','Email','Location','Qualifications','Bio'];
+      const rows = items.map(i=>[i.name,i.role,i.subjects,i.rating,i.mode,i.phone,i.email,i.location,i.qualifications,i.bio]);
+      return [header,...rows].map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    } else {
+      const items = getFilteredGroups();
+      const header = ['Title','Subject','Facilitator','Day','Time','Mode','Location','Capacity','Members','Email','Description'];
+      const rows = items.map(g=>[g.title,g.subject,g.facilitator,g.day,g.time,g.mode,g.location,g.capacity,g.members,g.email,g.description]);
+      return [header,...rows].map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    }
+  }
+
+  // ---------- CREATE GROUP ----------
+  function openCreateModal(){ document.getElementById('createBackdrop').style.display='flex'; }
+  function closeCreateModal(){ document.getElementById('createBackdrop').style.display='none'; }
+
+  function createGroupFromForm(){
+    const subject = document.getElementById('g_subject').value.trim();
+    const title = document.getElementById('g_title').value.trim() || (subject + ' Group');
+    const facilitator = document.getElementById('g_facilitator').value.trim() || 'Community';
+    const email = document.getElementById('g_email').value.trim() || '';
+    const day = document.getElementById('g_day').value;
+    const time = document.getElementById('g_time').value.trim() || 'TBD';
+    const mode = document.getElementById('g_mode').value;
+    const location = document.getElementById('g_location').value.trim() || (mode==='Online' ? 'Online — link TBD' : 'Location TBD');
+    const description = document.getElementById('g_desc').value.trim() || '';
+    const id = 'g' + Math.random().toString(36).slice(2,8);
+    const newGroup = { id, subject, title, facilitator, email, day, time, mode, location, capacity:20, members:0, description };
+    state.groups.unshift(newGroup);
+    populateSubjectFilter();
+    closeCreateModal();
+    state.view = 'groups';
+    setActiveTab('groups');
+    render();
+  }
+
+  // ---------- UI wiring & init ----------
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // tabs
+    document.querySelectorAll('.tab').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        setActiveTab(e.currentTarget.dataset.view);
+      });
+    });
+
+    function setActiveTab(view){
+      state.view = view;
+      document.querySelectorAll('.tab').forEach(b=> b.classList.toggle('active', b.dataset.view===view));
+      render();
+    }
+
+    // controls
+    document.getElementById('search')?.addEventListener('input', ()=>render());
+    document.getElementById('filterSubject')?.addEventListener('change', ()=>render());
+    document.getElementById('filterMode')?.addEventListener('change', ()=>render());
+    document.getElementById('filterDay')?.addEventListener('change', ()=>render());
+    document.getElementById('sortBy')?.addEventListener('change', ()=>render());
+
+    document.getElementById('exportBtn')?.addEventListener('click', ()=>{
+      const csv = toCSVForView();
+      const blob = new Blob([csv],{type:'text/csv'});
+      const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download = (state.view==='tutors'?'tutors':'groups') + '.csv'; a.click();
+    });
+
+    document.getElementById('printBtn')?.addEventListener('click', ()=>window.print());
+    document.getElementById('themeToggle')?.addEventListener('click', ()=>{
+      state.dark = !state.dark;
+      if(state.dark){ document.body.style.background = 'linear-gradient(180deg,#061226,#0b2545)'; }
+      else { document.body.style.background = 'linear-gradient(180deg,var(--bg-light), #e1e8ff 100%)'; }
+    });
+
+    // modal close
+    document.getElementById('closeModal')?.addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop')?.addEventListener('click', (e)=>{ if(e.target===document.getElementById('modalBackdrop')) closeModal(); });
+
+    // create group UI
+    document.getElementById('createGroupBtn')?.addEventListener('click', openCreateModal);
+    document.getElementById('closeCreate')?.addEventListener('click', closeCreateModal);
+    document.getElementById('createCancel')?.addEventListener('click', closeCreateModal);
+    document.getElementById('createSubmit')?.addEventListener('click', createGroupFromForm);
+
+    // keyboard escape
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeCreateModal(); } });
+
+    populateSubjectFilter();
+    render();
+  });
+
+  // expose joinGroupById to inline onclick in modal (safe)
+  window.joinGroupById = (id)=> {
+    const g = state.groups.find(x=>x.id===id);
+    if(g) joinGroup(g);
+  };
+  </script>
+</body>
+</html>

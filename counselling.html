@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Counselling Services — Directory (Glassmorphism)</title>
+  <style>
+    :root{
+      --bg-1: #061226; /* deep navy */
+      --bg-2: #0b2545; /* darker gradient */
+      --glass-1: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.10);
+      --glass-border: rgba(255,255,255,0.12);
+      --muted: rgba(220,230,255,0.72);
+      --accent-1: rgba(124,58,237,0.9);
+      --accent-2: rgba(6,182,212,0.9);
+      --card-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      --glass-radius: 14px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: radial-gradient(800px 400px at 10% 10%, rgba(124,58,237,0.12), transparent 8%),
+                  radial-gradient(700px 350px at 90% 80%, rgba(6,182,212,0.08), transparent 10%),
+                  linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color: rgba(255,255,255,0.95);
+      -webkit-font-smoothing:antialiased;
+      padding:36px 20px;
+    }
+
+    .wrap{max-width:1180px;margin:0 auto}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .brand{display:flex;gap:14px;align-items:center}
+
+    .logo{
+      width:68px;height:68px;border-radius:16px;
+      background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;
+      box-shadow: 0 10px 30px rgba(12,18,36,0.45);
+      position:relative;overflow:hidden;
+    }
+
+    .title h1{margin:0;font-size:20px}
+    .title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    /* Controls area as glass panel */
+    .controls-panel{
+      display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px;border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+    }
+
+    .search{flex:1;min-width:220px}
+    .search input{
+      width:100%;padding:12px 14px;border-radius:12px;border:none;background:transparent;color:inherit;outline:none;
+    }
+
+    .select, .btn, .tiny{
+      padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);cursor:pointer;font-size:13px
+    }
+
+    .btn-primary{
+      padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;cursor:pointer;box-shadow:0 8px 24px rgba(6,182,212,0.12)
+    }
+
+    /* Grid and cards (glass) */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+
+    .card{
+      border-radius:var(--glass-radius);padding:14px;display:flex;gap:12px;align-items:flex-start;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(6px) saturate(120%);
+      -webkit-backdrop-filter: blur(6px) saturate(120%);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .18s ease;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(2,6,23,0.7);border-color: rgba(255,255,255,0.18)}
+
+    .avatar{width:72px;height:72px;border-radius:12px;overflow:hidden;flex-shrink:0;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .info{flex:1}
+    .name{font-size:16px;margin:0;color:white}
+    .role{margin:6px 0 8px;color:var(--muted);font-size:13px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.10));color:white;border:1px solid rgba(255,255,255,0.04)}
+    .bio{margin:8px 0 0;color:rgba(220,230,255,0.9);font-size:13px}
+
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .actions a{padding:8px 10px;border-radius:10px;border:none;font-size:13px;text-decoration:none;cursor:pointer}
+    .actions a.call{background:linear-gradient(90deg, rgba(220,255,200,0.08), rgba(187,247,208,0.06));color:#dfffe6;border:1px solid rgba(255,255,255,0.04)}
+    .actions a.mail{background:linear-gradient(90deg, rgba(219,234,254,0.06), rgba(233,213,255,0.05));color:#e6f0ff;border:1px solid rgba(255,255,255,0.04)}
+    .actions a.details{background:linear-gradient(90deg, rgba(255,241,242,0.06), rgba(255,226,226,0.04));color:#ffe6ea;border:1px solid rgba(255,255,255,0.04)}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Modal (glass) */
+    .modal-backdrop{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.75));display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{max-width:720px;background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.12);backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);}
+    .close{position:absolute;right:18px;top:18px;border:none;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+
+    @media (max-width:720px){
+      header{flex-direction:column;align-items:flex-start}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+      .avatar{width:64px;height:64px}
+    }
+
+    /* subtle entry animation */
+    .card {opacity:0; transform: translateY(8px); animation: appear .36s ease forwards}
+    .card:nth-child(1){animation-delay:.03s}
+    .card:nth-child(2){animation-delay:.06s}
+    .card:nth-child(3){animation-delay:.09s}
+    .card:nth-child(4){animation-delay:.12s}
+    @keyframes appear{to{opacity:1; transform:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">CS</div>
+        <div class="title">
+          <h1>Counselling Services — Directory</h1>
+          <p>Licensed counsellors, specialties, and contact details — curated and easy to reach.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="exportBtn" class="tiny">Export CSV</button>
+        <button id="printBtn" class="tiny">Print</button>
+      </div>
+    </header>
+
+    <div class="controls-panel">
+      <div class="search">
+        <input id="search" placeholder="Search by name, specialty, role or city" aria-label="Search counsellors">
+      </div>
+      <select id="filterSpecialty" class="select tiny" aria-label="Filter by specialty">
+        <option value="">All specialties</option>
+      </select>
+      <select id="sortBy" class="select tiny" aria-label="Sort counsellors">
+        <option value="name">Sort: Name (A–Z)</option>
+        <option value="availability">Sort: Availability (most available)</option>
+      </select>
+      <button id="themeToggle" class="btn tiny">Toggle theme</button>
+    </div>
+
+    <main>
+      <section id="list" class="grid" aria-live="polite"></section>
+    </main>
+
+    <footer>Tip: Use the search box to quickly find counsellors by specialty or city.</footer>
+  </div>
+
+  <!-- modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button id="closeModal" class="close" aria-label="Close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const counsellors = [
+      {id:'c01', name:'Dr. Aisha Rao', role:'Clinical Psychologist', specialty:'Anxiety, CBT', phone:'+91-9876543210', email:'aisha.rao@example.com', location:'Mumbai', bio:'10+ years with adolescents and adults using CBT and mindfulness.', availabilityScore:7},
+      {id:'c02', name:'Mr. Raj Malhotra', role:'Counsellor', specialty:'Career Guidance', phone:'+91-9123456780', email:'raj.malhotra@example.com', location:'Delhi', bio:'Specialises in career transitions and workplace stress.', availabilityScore:9},
+      {id:'c03', name:'Ms. Sangeeta Nair', role:'School Counsellor', specialty:'Child Counselling', phone:'+91-9988776655', email:'sangeeta.nair@example.com', location:'Bengaluru', bio:'Works with children and families; runs parent workshops.', availabilityScore:5},
+      {id:'c04', name:'Dr. Priya Menon', role:'Clinical Psychologist', specialty:'Depression, Trauma', phone:'+91-9911223344', email:'priya.menon@example.com', location:'Chennai', bio:'Trauma-informed CBT and EMDR trained clinician.', availabilityScore:8},
+      {id:'c05', name:'Mr. Sameer Sheikh', role:'Therapist', specialty:'Addiction Recovery', phone:'+91-9445566778', email:'sameer.s@example.com', location:'Hyderabad', bio:'Group and individual addiction recovery sessions.', availabilityScore:6},
+      {id:'c06', name:'Ms. Neha Kapoor', role:'Counselling Psychologist', specialty:'Relationship Counselling', phone:'+91-9800123456', email:'neha.kapoor@example.com', location:'Pune', bio:'Helps couples and individuals navigate communication patterns.', availabilityScore:7},
+      {id:'c07', name:'Dr. Omar Farooqi', role:'Psychiatrist', specialty:'Medication Management, Mood Disorders', phone:'+91-9700011223', email:'omar.farooqi@example.com', location:'Lucknow', bio:'Psychiatrist providing evaluation and medication when needed.', availabilityScore:4},
+      {id:'c08', name:'Ms. Lata Iyer', role:'School Counsellor', specialty:'Learning Difficulties, ADHD', phone:'+91-9554433221', email:'lata.iyer@example.com', location:'Kolkata', bio:'Experienced in early intervention for learning differences.', availabilityScore:8},
+      {id:'c09', name:'Mr. Arun Bose', role:'Counsellor', specialty:'Stress Management, Mindfulness', phone:'+91-9332211005', email:'arun.bose@example.com', location:'Kochi', bio:'Works with tech professionals for burnout & stress.', availabilityScore:9},
+      {id:'c10', name:'Dr. Kavita Sharma', role:'Clinical Psychologist', specialty:'Perinatal Mental Health', phone:'+91-9012345678', email:'kavita.sharma@example.com', location:'Jaipur', bio:'Supports mothers during pregnancy and postpartum period.', availabilityScore:6},
+      {id:'c11', name:'Ms. Farah Khan', role:'Counsellor', specialty:'LGBTQ+ Affirmative Therapy', phone:'+91-8899776655', email:'farah.khan@example.com', location:'Gurgaon', bio:'Affirmative, trauma-informed practice for queer clients.', availabilityScore:7},
+      {id:'c12', name:'Mr. Vikram Patel', role:'Counselling Psychologist', specialty:'Executive Coaching', phone:'+91-8123456789', email:'vikram.patel@example.com', location:'Ahmedabad', bio:'Coaching leaders for resilience and performance.', availabilityScore:8},
+      {id:'c13', name:'Ms. Ananya Sen', role:'Child Psychologist', specialty:'Play Therapy, Behavioural', phone:'+91-7766554433', email:'ananya.sen@example.com', location:'Shillong', bio:'Play-based therapy for young children and families.', availabilityScore:5}
+    ];
+
+    let state = { data: [...counsellors], dark:false };
+
+    function el(tag, attrs = {}, ...children){
+      const node = document.createElement(tag);
+      for(const k in attrs){
+        if(k.startsWith('on') && typeof attrs[k] === 'function') node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+        else if(k === 'html') node.innerHTML = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      }
+      children.flat().forEach(c => { if(c != null) node.append(typeof c === 'string' ? document.createTextNode(c) : c); });
+      return node;
+    }
+
+    function renderList(items){
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      if(items.length === 0){
+        list.append(el('div',{style:'grid-column:1/-1;padding:28px;text-align:center;color:#94a3b8'}, 'No counsellors found.'));
+        return;
+      }
+      items.forEach(c => {
+        const initials = c.name.split(' ').map(n=>n[0]).slice(0,2).join('');
+        const avatar = el('div',{class:'avatar',ariaHidden:true});
+        const img = document.createElement('img');
+        img.alt = c.name + ' photo';
+        img.src = makePlaceholderDataUrl(initials, c.id);
+        avatar.appendChild(img);
+
+        const name = el('h3',{class:'name',id:`name-${c.id}`}, c.name);
+        const role = el('div',{class:'role'}, c.role + ' • ' + c.location);
+
+        const tags = el('div',{class:'tags'});
+        c.specialty.split(',').map(s=>s.trim()).slice(0,3).forEach(t=> tags.appendChild(el('span',{class:'tag'}, t)));
+
+        const bio = el('p',{class:'bio'}, truncate(c.bio || '', 120));
+
+        const callBtn = el('a',{href: c.phone ? `tel:${c.phone.replace(/\s+/g,'')}` : '#', title:'Call counsellor', class:'call'}, 'Call');
+        const mailBtn = el('a',{href: c.email ? `mailto:${c.email}` : '#', title:'Email counsellor', class:'mail'}, 'Email');
+        const detailsBtn = el('a',{href:'#',onclick: (e)=>{ e.preventDefault(); openDetails(c); }, class:'details'}, 'Details');
+        const actions = el('div',{class:'actions'}, callBtn, mailBtn, detailsBtn);
+
+        const info = el('div',{class:'info'}, name, role, tags, bio, actions);
+        const card = el('article',{class:'card',role:'article','aria-labelledby':`name-${c.id}`}, avatar, info);
+        list.append(card);
+      });
+    }
+
+    function truncate(s,n){ return s.length>n ? s.slice(0,n-1)+'…' : s; }
+
+    function makePlaceholderDataUrl(initials, id){
+      const colors = ['#fde68a','#fbcfe8','#c7f9cc','#bbf7d0','#bfdbfe','#fef3c7'];
+      const bg = colors[id.charCodeAt(0) % colors.length];
+      const fg = '#0f172a';
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='100%' height='100%' fill='${bg}' rx='18'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' font-family='Inter, Arial' font-size='56' fill='${fg}'>${initials}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e)=>{ if(e.target === modalBackdrop) closeModal(); });
+
+    function openDetails(c){
+      modalContent.innerHTML = `\
+        <div class="row">\
+          <div style="flex:0 0 96px">\
+            <div style="width:96px;height:96px;border-radius:12px;overflow:hidden">\
+              <img src="${makePlaceholderDataUrl(c.name.split(' ').map(n=>n[0]).slice(0,2).join(''), c.id)}" alt="${escapeHtml(c.name)} photo" style="width:100%;height:100%;object-fit:cover"/>\
+            </div>\
+          </div>\
+          <div style="flex:1">\
+            <h2 style="margin:0 0 6px">${escapeHtml(c.name)}</h2>\
+            <div style="color:var(--muted);margin-bottom:8px">${escapeHtml(c.role)} — ${escapeHtml(c.location)}</div>\
+            <div style="margin-bottom:10px"><strong>Specialty:</strong> ${escapeHtml(c.specialty)}</div>\
+            <div style="margin-bottom:12px;color:var(--muted)">${escapeHtml(c.bio)}</div>\
+            <div style="display:flex;gap:8px">\
+              <a class="btn-primary" href="tel:${c.phone.replace(/\s+/g,'')}">Call ${escapeHtml(c.phone)}</a>\
+              <a class="select" href="mailto:${escapeHtml(c.email)}">Email</a>\
+              <button class="select" onclick="copyToClipboard('${escapeJs(c.phone)}')">Copy phone</button>\
+            </div>\
+          </div>\
+        </div>`;
+      modalBackdrop.style.display = 'flex';
+      modalBackdrop.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){ modalBackdrop.style.display = 'none'; modalBackdrop.setAttribute('aria-hidden','true'); }
+
+    function escapeHtml(str=''){ return String(str).replace(/[&<>\"]/g, s=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[s])); }
+    function escapeJs(str=''){ return String(str).replace(/'/g,"\\'"); }
+
+    const searchInput = document.getElementById('search');
+    const filterSpecialty = document.getElementById('filterSpecialty');
+    const sortBy = document.getElementById('sortBy');
+
+    function populateSpecialties(){
+      const set = new Set();
+      state.data.forEach(d=> d.specialty.split(',').map(s=>s.trim()).forEach(s=> set.add(s)) );
+      filterSpecialty.querySelectorAll('option:not(:first-child)').forEach(o=>o.remove());
+      Array.from(set).sort().forEach(s => { const opt = document.createElement('option'); opt.value = s; opt.textContent = s; filterSpecialty.appendChild(opt); });
+    }
+
+    function getFiltered(){
+      const q = searchInput.value.trim().toLowerCase();
+      const spec = filterSpecialty.value;
+      let list = state.data.filter(c => {
+        const hay = (c.name +' '+ c.specialty +' '+ c.location +' '+ (c.role||'')).toLowerCase();
+        return (!q || hay.includes(q)) && (!spec || c.specialty.toLowerCase().includes(spec.toLowerCase()));
+      });
+      if(sortBy.value === 'name') list.sort((a,b)=> a.name.localeCompare(b.name));
+      else if(sortBy.value === 'availability') list.sort((a,b)=> (b.availabilityScore||0)-(a.availabilityScore||0));
+      return list;
+    }
+
+    function refresh(){ renderList(getFiltered()); }
+
+    searchInput.addEventListener('input', refresh);
+    filterSpecialty.addEventListener('change', refresh);
+    sortBy.addEventListener('change', refresh);
+
+    function toCSV(items){
+      const header = ['Name','Role','Specialty','Phone','Email','Location','Bio'];
+      const rows = items.map(i => [i.name,i.role,i.specialty,i.phone,i.email,i.location,i.bio]);
+      return [header, ...rows].map(r => r.map(c => '"'+String(c||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+    }
+    document.getElementById('exportBtn').addEventListener('click', ()=>{
+      const csv = toCSV(getFiltered());
+      const blob = new Blob([csv],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'counsellors.csv';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    function copyToClipboard(text){ navigator.clipboard?.writeText(text).then(()=> alert('Phone copied to clipboard'))
+      .catch(()=> prompt('Copy phone', text)); }
+
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      state.dark = !state.dark;
+      if(state.dark){ document.documentElement.style.setProperty('--bg-1','#01040a'); document.documentElement.style.setProperty('--bg-2','#02081a'); }
+      else{ document.documentElement.style.setProperty('--bg-1','#061226'); document.documentElement.style.setProperty('--bg-2','#0b2545'); }
+    });
+
+    populateSpecialties(); refresh();
+
+    window.copyToClipboard = copyToClipboard;
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
